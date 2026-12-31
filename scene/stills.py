@@ -6,6 +6,10 @@ if WHAT=='facade':
     o=S.camera; C.type='ORTHO'; HI=100; WD=HI*1400/3600; mid=BASE+22.5*FH; C.ortho_scale=HI   # 100 m of the tower, floors 34 to 12
     o.location=(60,190,mid); o.rotation_euler=(V((-3,0,mid))-o.location).to_track_quat('-Z','Y').to_euler()
     print('FACADE',*[round(.5-(BASE+(f-.5)*FH-mid)/HI,4) for f in(34,12)],flush=True)
+    S.render.film_transparent=True; S.cycles.film_transparent_glass=True; S.render.image_settings.color_mode='RGBA'   # pack.py puts the soft hillside behind
+    TOWER=set(TOWER)
+    for x in S.objects:
+        if x not in TOWER and x.type in('MESH','EMPTY','CURVE'): x.visible_camera=False
     S.render.filepath=B+'renders/facade.png'; bpy.ops.render.render(write_still=True)
 else:
     sys.argv=['x','--','final','p_living','32','16','1','.tmp.png'] ; exec(open(os.path.join(HERE,WHAT+'.py')).read()); os.remove(B+'renders/.tmp.png')

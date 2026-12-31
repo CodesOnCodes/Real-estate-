@@ -2,7 +2,7 @@
 import re,json,os,sys,glob
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
+from PIL import Image,ImageFilter
 W=os.path.dirname(os.path.abspath(__file__))+'/renders/'; site=os.path.join(W,'..','..','website'); out=site+'/tour'; os.makedirs(out+'/building',exist_ok=True)
 os.makedirs(out+'/shoreline',exist_ok=True)
 hot={pre+m[0]:[float(m[1]),float(m[2])] for log,pre in(('doll.log',''),('s_doll.log','shoreline-')) for m in re.findall(r'HOT (\w+) (\S+) (\S+)',open(W+log).read())}
@@ -11,6 +11,9 @@ for l in [l for f in sorted(glob.glob(W+'tower*.log')) for l in open(f)]:
     if l.startswith('BOX'): tag,f,*v=l.split(); box.setdefault(tag,[None]*60)[int(f)]=[float(x) for x in v]
 I=lambda f:Image.open(W+f).convert('RGB')
 def web(im,path,q): im.save(site+'/'+path+'.webp',quality=q,method=5)
+def dusk(im,t):   # evening haze: lifts the darkest greens to deep blue as night falls
+    x=np.asarray(im,'float32')/255; s=(1-x.max(2,keepdims=True))**5*t
+    return Image.fromarray((np.clip(x*(1+1.3*s)+s*np.array([.03,.062,.115],'float32'),0,1)*255+.5).astype('uint8'))
 do=[]; ONLY=sys.argv[1:]   # name parts to redo, for example: pack.py tower film
 def part(name): return not ONLY or name in ONLY
 def space(name,path):   # how far everything is in every frame, all in one small picture, and where the camera stood; see website/frames.js
@@ -39,12 +42,14 @@ if part('film'):
     for pre,name,n in(('f_','flight',72),('e_','evening',16)):
         for k in range(n):
             def frame(a):
-                im=I(a[0]); w,h=im.size; web(im,'film/'+a[1],72); c=int(h*.62); web(im.crop(((w-c)//2,0,(w-c)//2+c,h)),'film/phone/'+a[1],72)
+                im=I(a[0]); im=dusk(im,int(a[0][2:5])/15) if a[0][0]=='e' else im; w,h=im.size; web(im,'film/'+a[1],72); c=int(h*.62); web(im.crop(((w-c)//2,0,(w-c)//2+c,h)),'film/phone/'+a[1],72)
             do.append((frame,(f'{pre}{k:03d}.png',f'{name}_{k:03d}')))
         w,h=I(pre+'000.png').size; c=int(h*.62); data[name]=dict(space(name,f'film/{name}_space'),phone=[(w-c)//2/w,c/w])
+        if name=='evening': data[name]['tone']=[[max(1,round(float(x),1)) for x in np.asarray(dusk(I(f'e_{k:03d}.png'),k/15).resize((1,8),Image.BOX),'float32').ravel()] for k in range(n)]   # how bright each eighth of the height is as night falls
 for pre,to,rooms in(('','',('living','kitchen','bedroom','bathroom','terrace')),('s_','shoreline-',('living','kitchen','bedroom','bathroom','balcony'))):
     for r in rooms: Image.open(W+f'{pre}{r}_depth.png').save(site+f'/rooms/{to}{r}.png',optimize=True)
-web(I('facade.png'),'images/facade',78)
+fa=Image.open(W+'facade.png').convert('RGBA'); g=I('f_067.png'); w,h=g.size; g=g.crop((int(w*.72),int(h*.2),int(w*.72)+int(h*.311),h)).resize(fa.size,Image.LANCZOS).filter(ImageFilter.GaussianBlur(26))   # the tower in focus, the hillside soft behind it
+g.paste(fa,(0,0),fa); web(g,'images/facade',78)
 for m in('walnut','marble','herringbone','oak','terrazzo','tile'): web(I(f'm_{m}.png'),f'images/{m}',80)
 I('f_030.png').resize((1200,675)).crop((0,22,1200,652)).save(site+'/images/share.jpg',quality=86)
 top=re.search(r'FACADE (\S+) (\S+)',open(W+'facade.log').read()); s=open(site+'/site.js').read()

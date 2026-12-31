@@ -9,7 +9,7 @@ d=np.asarray(PI.open(B+f'renders/{pre}{ROOM}_depth.png')).astype(int); far=(d[..
 print('OUTSIDE',round(float(far.mean()),4))
 if far.sum()<30: shutil.copy(B+f'renders/old/{pre}{ROOM}.png',B+f'renders/{pre}{ROOM}.png'); raise SystemExit
 for ob in list(D.objects):
-    if ob.type=='MESH' and any(m and m.name=='sea' for m in ob.data.materials): ob.hide_render=True
+    if ob.type=='MESH' and any(m and m.name=='sea' for m in ob.data.materials): ob.visible_camera=False   # out of sight, but still shading the light from below
 # eyes see the resort; light and reflections still come from the sky, so the room itself does not change
 t=S.world.node_tree; N=t.nodes.new; L=t.links.new; out_=next(n for n in t.nodes if n.type=='OUTPUT_WORLD'); was=out_.inputs[0].links[0].from_socket
 e=N('ShaderNodeTexEnvironment'); e.image=D.images.load(B+f"renders/view_{'penthouse' if KIT=='apt' else 'shoreline'}.exr"); m=N('ShaderNodeMapping'); c=N('ShaderNodeTexCoord'); m.inputs['Rotation'].default_value=(0,0,-math.pi/2); b=N('ShaderNodeBackground'); b.inputs[1].default_value=dict(apt=.62,apt2=.46)[KIT]

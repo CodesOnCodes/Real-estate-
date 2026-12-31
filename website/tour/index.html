@@ -35,7 +35,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .box{position:absolute;left:0;top:0;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 1px #0004,0 0 24px #ffd9a088;pointer-events:none}
 #hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);margin:0;padding:10px 18px;border-radius:22px;background:#1d1712d9;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
 #back,#site{position:fixed;right:16px;top:12px;background:#1d1712d9}
-#site{color:#fff;text-decoration:none;line-height:44px;padding:0 16px;border-radius:22px}#site:focus-visible{outline:3px solid #fff}
+#site{color:#fff;text-decoration:none;line-height:44px;padding:0 16px;border-radius:22px}@media(max-width:600px){#site span{display:none}}#site:focus-visible{outline:3px solid #fff}
 #hint.up{bottom:82px}
 nav{overflow-x:auto;scrollbar-width:none}nav button{flex:none}
 @media(max-width:700px){h1{font-size:20px}nav button{padding:0 12px;font-size:15px}.tag{padding:0 14px}}
@@ -44,7 +44,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav button{flex:none}
 <canvas id="view" tabindex="0" aria-label="360 degree room view. Drag or use the arrow keys to look around, plus and minus to zoom."></canvas>
 <div id="b"><canvas id="tower" tabindex="0" aria-label="The tower. Drag or use the left and right arrow keys to turn it."></canvas></div>
 <div id="plan" hidden><div id="fit"><img id="planimg" alt=""></div></div>
-<h1 id="title">Oceanfront residences</h1><p id="hint"></p><button id="back"></button><a id="site" href="../index.html">Back to the website</a>
+<h1 id="title">Oceanfront residences</h1><p id="hint"></p><button id="back"></button><a id="site" href="../index.html" aria-label="Back to the website">Back<span> to the website</span></a>
 <div id="spots"></div><nav id="nav" aria-label="Rooms"></nav><nav id="homes" aria-label="Apartments"></nav>
 <div id="msg" role="status">Loading the tower…</div>
 <script>

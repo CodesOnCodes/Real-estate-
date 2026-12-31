@@ -20,7 +20,7 @@ const HOMES={
 const BEAT=1.35,WALK=.66;   // screens of scrolling per room, and where in it the walk to the next room starts
 
 /* ---------- rooms: every pixel of a 360 render is placed at its measured distance, so the camera can move ---------- */
-const DW=960,DH=480,W=small?720:DW,H=W/2,REACH=small?.26:.34,cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+const DW=960,DH=480,W=small?720:DW,H=W/2,REACH=small?.2:.34,cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
 cv.tabIndex=0;cv.setAttribute('role','img');
 let U;
 if(gl){
@@ -29,34 +29,36 @@ if(gl){
  in vec3 a;in vec3 b;out vec3 t;uniform vec3 e;uniform vec4 r;uniform vec2 s;
  void main(){vec3 d=a-e;float f=d.x*r.y+d.y*r.x,x=d.x*r.x-d.y*r.y,q=f*r.z+d.z*r.w,z=d.z*r.z-f*r.w;t=b;gl_Position=vec4(x/s.x,z/s.y,q-.1,q);}`));
  gl.attachShader(g,sh(gl.FRAGMENT_SHADER,`#version 300 es
- precision highp float;in vec3 t;out vec4 o;uniform sampler2D m;uniform float k;void main(){o=vec4(texture(m,t.xy,t.z*2.6).rgb,k);}`));
+ precision highp float;in vec3 t;out vec4 o;uniform sampler2D m,n;uniform float k;void main(){vec3 c=texture(m,t.xy).rgb;if(t.z>0.)c=mix(c,texture(n,t.xy).rgb,min(1.,t.z*1.5));o=vec4(c,k);}`));
  gl.bindAttribLocation(g,0,'a');gl.bindAttribLocation(g,1,'b');gl.linkProgram(g);gl.useProgram(g);U={};for(const k of['e','r','s','k'])U[k]=gl.getUniformLocation(g,k);
- gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+ gl.uniform1i(gl.getUniformLocation(g,'n'),1);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
 }
 const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 const worker=gl&&new Worker('mesh.js'),jobs={};let job=0;if(worker)worker.onmessage=e=>{jobs[e.data.id](e.data);delete jobs[e.data.id]};
-function mesh(m){   // depth picture to a surface in metres around the camera, worked out in mesh.js
- const c=document.createElement('canvas');c.width=DW;c.height=DH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(m,0,0);const px=x.getImageData(0,0,DW,DH).data,id=++job;
- return new Promise(ok=>{jobs[id]=ok;worker.postMessage({id,px,DW,DH,W,H},[px.buffer])})}
+function mesh(m,pic){   // depth picture to a surface in metres around the camera, worked out in mesh.js
+ const c=document.createElement('canvas');c.width=DW;c.height=DH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(m,0,0);const px=x.getImageData(0,0,DW,DH).data,id=++job;c.width=W;c.height=H;x.imageSmoothingQuality='high';x.drawImage(pic,0,0,W,H);const col=x.getImageData(0,0,W,H).data;
+ return new Promise(ok=>{jobs[id]=ok;worker.postMessage({id,px,col,DW,DH,W,H},[px.buffer,col.buffer])})}
 const live=[];
 async function open(r){
  if(r.job)return r.job;return r.job=(async()=>{
   const[m,d]=await Promise.all([img(`tour/${r.src}.jpg`),img(`rooms/${r.src.replace('/','-')}.png`)]);
   const max=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),small?4096:8192);let s=m;await m.decode?.().catch(()=>{});
-  const g=await mesh(d);if(m.width>max){s=document.createElement('canvas');s.width=max;s.height=max/2;s.getContext('2d').drawImage(m,0,0,max,max/2)}
+  const g=await mesh(d,m);if(m.width>max){s=document.createElement('canvas');s.width=max;s.height=max/2;s.getContext('2d').drawImage(m,0,0,max,max/2)}
   const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);
+  const u=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,u);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(g.fill.buffer));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   const a=gl.createVertexArray();gl.bindVertexArray(a);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,g.o,gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,g.I,gl.STATIC_DRAW);gl.bindVertexArray(null);
-  Object.assign(r,{t,a,b,ib,solid:g.solid,torn:g.torn,ready:true});live.push(r);wake()})().catch(()=>{r.job=null;r.failed=(r.failed||0)+1})}
+  Object.assign(r,{t,u,a,b,ib,solid:g.solid,torn:g.torn,ready:true});live.push(r);wake()})().catch(()=>{r.job=null;r.failed=(r.failed||0)+1})}
 function keep(want){   // hold only the rooms near the camera in memory
- for(const r of[...live])if(!want.includes(r)){gl.deleteTexture(r.t);gl.deleteBuffer(r.b);gl.deleteBuffer(r.ib);gl.deleteVertexArray(r.a);r.ready=false;r.job=null;live.splice(live.indexOf(r),1)}
+ for(const r of[...live])if(!want.includes(r)){gl.deleteTexture(r.t);gl.deleteTexture(r.u);gl.deleteBuffer(r.b);gl.deleteBuffer(r.ib);gl.deleteVertexArray(r.a);r.ready=false;r.job=null;live.splice(live.indexOf(r),1)}
  for(const r of want)if(!r.job&&(r.failed||0)<3)open(r)}
 function paint(r,eye,yaw,pitch,k){
  const a=cv.clientWidth/cv.clientHeight||1;let h=a>1?.62:.78,e=eye.map((v,i)=>v-r.p[i]);// close moves are real; a longer walk is finished with a slight zoom, because surfaces hidden from the render position can't be shown
  const l=Math.hypot(e[0],e[1]),c=REACH*Math.tanh(l/REACH),ahead=l?(e[0]*Math.sin(yaw)+e[1]*Math.cos(yaw))/l:0;if(l){e[0]*=c/l;e[1]*=c/l}h/=cl(1+(l-c)*ahead*.2,.82,1.5);
- gl.bindVertexArray(r.a);gl.bindTexture(gl.TEXTURE_2D,r.t);gl.uniform3f(U.e,...e);gl.uniform4f(U.r,Math.cos(yaw),Math.sin(yaw),Math.cos(pitch),Math.sin(pitch));gl.uniform2f(U.s,a>1?h*Math.min(a,2.1):h*a,a>2.1?h*2.1/a:h);gl.uniform1f(U.k,k);
+ gl.bindVertexArray(r.a);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,r.u);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,r.t);gl.uniform3f(U.e,...e);gl.uniform4f(U.r,Math.cos(yaw),Math.sin(yaw),Math.cos(pitch),Math.sin(pitch));gl.uniform2f(U.s,a>1?h*Math.min(a,2.1):h*a,a>2.1?h*2.1/a:h);gl.uniform1f(U.k,k);
  gl.clear(gl.DEPTH_BUFFER_BIT);
  const all3=()=>{gl.drawElements(gl.TRIANGLES,r.solid,gl.UNSIGNED_INT,0);gl.depthRange(.999985,1);gl.drawElements(gl.TRIANGLES,r.torn,gl.UNSIGNED_INT,r.solid*4);gl.depthRange(0,1)};   // the torn pieces only fill gaps that are left
  if(k<1){gl.colorMask(false,false,false,false);all3();gl.colorMask(true,true,true,true);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)}
@@ -119,9 +121,9 @@ function stage(s,now){
 /* ---------- the lift down, and evening ---------- */
 const dive=$('descent'),face=dive.querySelector('img');let fl=null;
 // how far down the picture floors 34 and 12 sit, set when the picture was rendered
-const TOP=/*FACADE*/[.06,.86]/**/;
+const TOP=/*FACADE*/[0.093,0.907]/**/;
 function lift(){const r=dive.getBoundingClientRect(),v=innerHeight;if(r.top>v||r.bottom<0)return false;const to=cl(-r.top/(r.height-v));fl=fl===null||still?to:fl+(to-fl)*.12;const p=ease(fl,.06,.9),h=face.offsetHeight;
- if(h){const y=mix(TOP[0],TOP[1],p)*h-v/2;face.style.transform=`translateY(${-cl(y,0,Math.max(0,h-v))}px)`}$('floor').textContent=Math.round(mix(34,12,p));return Math.abs(to-fl)>.0005}
+ if(h){const y=mix(TOP[0],TOP[1],p)*h-v/2;face.style.transform=`translate(${(dive.clientWidth-face.offsetWidth)/2}px,${-cl(y,0,Math.max(0,h-v))}px)`}$('floor').textContent=Math.round(mix(34,12,p));return Math.abs(to-fl)>.0005}
 const eve=$('evening'),night=film(eve,'evening',28);let ev=null;
 function dusk(){const r=eve.getBoundingClientRect(),v=innerHeight;if(r.top>v*2.5||r.bottom<0)return false;night.load();const to=cl((-r.top+v*.35)/(r.height-v*.65));ev=ev===null||still?to:ev+(to-ev)*.12;night.draw(ev);return Math.abs(to-ev)>.0005}
 

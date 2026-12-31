@@ -1,23 +1,34 @@
-# Oceanfront residences tour
+# Oceanfront residences
 
-A photorealistic tour of an imagined 34-storey oceanfront tower. Turn the building, select an apartment, choose a room, then look around it in 360 degrees.
+An animated 3D website for an imagined 34-storey oceanfront tower. Scrolling flies the camera over the sea and around the building, walks through two homes, and ends as the lights come on at night. A full 360-degree tour is included.
 
 Two apartments can be explored:
 
 - **Penthouse, floor 34:** walnut, marble and brass in bright daylight, about 135 m²
 - **Shoreline, floor 12:** pale oak, sage green and terrazzo at golden hour, about 80 m²
 
-## View the tour
+## Put it online
+
+Everything a visitor needs is in the `website/` folder. It is plain HTML, JavaScript and images with no build step, so any static host will serve it: upload the **contents** of `website/` as the site's root folder.
+
+Before you do, open `website/config.js` to set the site's name, and the email address and phone number for viewing requests. The "Arrange a viewing" form stays hidden until an email address is filled in.
+
+## Try it on your computer
 
 ```bash
-python3 -m http.server 8000 --directory tour
+python3 -m http.server 8000 --directory website
 ```
 
-Then open http://localhost:8000. The page needs a web server: opening `index.html` straight from the folder won't load the rooms.
+Then open http://localhost:8000. The site needs a web server: opening `index.html` straight from the folder won't load the rooms.
 
 ## What's here
 
-- `tour/`: the finished website. It is plain HTML and images, so any static web host can serve it.
+- `website/`: the finished site
+  - `index.html`, `style.css`, `site.js`: the scrolling site
+  - `mesh.js`: turns each room picture into a 3D space the camera can move through
+  - `config.js`: name and contact details
+  - `tour/`: the 360-degree tour
+  - `film/`, `rooms/`, `images/`: rendered frames, room depth and stills
 - `scene/`: Python scripts that build the 3D scene in Blender.
   - `apt.py` and `rooms2.py`: the penthouse and its furniture
   - `apt2.py`: the Shoreline apartment and its furniture
@@ -25,7 +36,10 @@ Then open http://localhost:8000. The page needs a web server: opening `index.htm
   - `lib.py`: shared materials and shapes
   - `cloth.py`: cushion and bedding simulation, with results saved in `soft_*.blend`
   - `fetch.py`: downloads the models, textures and skies
-  - `pack.py`: turns finished renders into the tour's images
+  - `film.py`: the flight to the tower and the evening shot
+  - `depth.py`: measures the distance to every surface in a room
+  - `stills.py`: the facade and the material close-ups
+  - `pack.py`: turns finished renders into the website's images
 
 ## Rebuild the images
 

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Oceanfront residences</title>
+<meta name="claude:search" content="An animated 3D property website for an imagined 34-storey oceanfront tower. Scrolling flies the camera over the sea and around the building, then walks through the penthouse and the Shoreline apartment room by room, compares the two homes, and ends as the tower lights up at night. Similar to a luxury real-estate landing page or cinematic scroll story.">
+<meta name="description" content="Fly to a 34-storey oceanfront tower, then walk through two of its homes in 3D.">
+<meta property="og:title" content="Oceanfront Residences"><meta property="og:description" content="Fly to a 34-storey oceanfront tower, then walk through two of its homes in 3D."><meta property="og:image" content="images/share.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2429">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2429'/%3E%3Cg stroke='%23f6e3da' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M11 6h11M10 10h11M10 14h12M11 18h11M10 22h11M9 26h13'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Marcellus&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#homes">Skip to the two homes</a>
+<header id="top">
+ <a href="#tower" id="brand">Oceanfront Residences</a>
+ <nav aria-label="Main"><a href="#penthouse">Penthouse</a><a href="#shoreline">Shoreline</a><a href="#homes">Compare</a><a href="#viewing" data-contact hidden>Arrange a viewing</a></nav>
+ <a class="btn" href="tour/index.html">Explore in 360°</a>
+</header>
+
+<main>
+<section class="stage" id="tower" data-stage="penthouse" aria-label="The tower and the penthouse">
+ <div class="pin">
+  <canvas class="film" role="img" aria-label="A slender 34-storey tower with rippling white balconies, seen from the sea at golden hour"></canvas>
+  <div class="glass"></div><div class="shade"></div>
+  <div class="cap open" data-at="0"><h1>A tower shaped by the sea</h1><p>Thirty-four floors on a quiet headland, with two homes you can walk through now.</p></div>
+  <div class="cap" data-film=".3,.5"><h2>No two floors sit alike</h2><p>Each one turns a little over one degree from the floor below, so the balconies ripple as you move around the building.</p></div>
+  <div class="cap" data-film=".58,.77"><h2>Water on one side, hills on the other</h2><p>The road stops at the door. After that there is a pool, a beach and the horizon.</p></div>
+  <div class="cap" data-film=".88,.985"><h2>Floor 34, the penthouse</h2><p>About 135 m² at the very top.</p></div>
+  <div class="cap" data-room="0"><h2>Step in from the terrace</h2><p>Deep sofas and a pair of loungers, 131 metres above the beach.</p></div>
+  <div class="cap" data-room="1"><h2>The living room</h2><p>Oak herringbone underfoot, bouclé seating, and glass from wall to wall.</p></div>
+  <div class="cap" data-room="2"><h2>The kitchen</h2><p>Walnut joinery around a marble island, lit by three pendants.</p></div>
+  <div class="cap" data-room="3"><h2>The bedroom</h2><p>The bed faces the water and opens straight onto the terrace.</p></div>
+  <div class="cap" data-room="4"><h2>The bathroom</h2><p>Marble, brass and a view from the bath.</p></div>
+  <nav class="rooms" aria-label="Penthouse rooms"></nav>
+  <p class="cue">Scroll to fly in</p>
+ </div>
+ <i id="penthouse" class="mark"></i>
+</section>
+
+<section id="descent" aria-label="From floor 34 down to floor 12"><div class="pin">
+ <div class="face"><img src="images/facade.jpg" alt="The tower's balconies, close up" loading="lazy"></div>
+ <div class="count"><span id="floor">34</span><p>Now take the lift down to Shoreline.</p></div>
+</div></section>
+
+<section class="stage" id="shorestage" data-stage="shoreline" aria-label="The Shoreline apartment">
+ <div class="pin">
+  <div class="glass"></div><div class="shade"></div>
+  <div class="cap" data-room="0"><h2>Floor 12, Shoreline</h2><p>A corner balcony closer to the water, with the sun going down in front of you.</p></div>
+  <div class="cap" data-room="1"><h2>The living room</h2><p>A low sage sofa, pale oak and the last light of the day.</p></div>
+  <div class="cap" data-room="2"><h2>The kitchen</h2><p>Sage cabinets and terrazzo worktops under a slatted oak ceiling.</p></div>
+  <div class="cap" data-room="3"><h2>The bedroom</h2><p>Ribbed oak behind the bed, and a desk with a view.</p></div>
+  <div class="cap" data-room="4"><h2>The bathroom</h2><p>Green glazed tiles, a terrazzo floor and a window to the sea.</p></div>
+  <nav class="rooms" aria-label="Shoreline rooms"></nav>
+ </div>
+ <i id="shoreline" class="mark"></i>
+</section>
+
+<section id="materials" aria-labelledby="mh"><h2 id="mh">Made to be touched</h2><div id="swatches"></div></section>
+
+<section id="homes" aria-labelledby="hh">
+ <h2 id="hh">Two homes, one tower</h2>
+ <div class="pair" id="pair"></div>
+</section>
+
+<section id="evening" aria-label="The tower at night"><div class="pin">
+ <canvas class="film" role="img" aria-label="Evening falls and the lights come on across the tower"></canvas><div class="shade"></div>
+ <div class="cap last"><h2>Stay until the lights come on</h2><p>Turn the building yourself, choose a home and look around every room.</p><a class="btn big" href="tour/index.html">Explore in 360°</a></div>
+</div></section>
+
+<section id="viewing" data-contact hidden aria-labelledby="vh">
+ <div><h2 id="vh">Arrange a viewing</h2><p>Tell us which home you like and when suits you. Your email app will open with the message ready to send.</p><p id="direct"></p></div>
+ <form id="ask">
+  <label for="who">Your name<input id="who" name="who" autocomplete="name" required></label>
+  <label for="which">Home<select id="which" name="which"><option>Penthouse, floor 34</option><option>Shoreline, floor 12</option><option>Both homes</option></select></label>
+  <label for="note">Message<textarea id="note" name="note" rows="4" placeholder="Days and times that suit you"></textarea></label>
+  <button class="btn big">Write the email</button><p id="sent" role="status"></p>
+ </form>
+</section>
+</main>
+
+<footer>
+ <p class="big">Oceanfront Residences</p>
+ <nav aria-label="Footer"><a href="#tower">The tower</a><a href="#penthouse">Penthouse</a><a href="#shoreline">Shoreline</a><a href="#materials">Materials</a><a href="#homes">Compare</a><a href="tour/index.html">Explore in 360°</a></nav>
+ <p>The building and its homes are an imagined design, and every image is computer generated. Many of the furnishings and surfaces are by Poly Haven (CC0).</p>
+</footer>
+<script src="config.js"></script><script src="site.js"></script>
+</body></html>

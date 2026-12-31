@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuilds every image in tour/ from the 3D scene. Takes several hours on 4 CPU cores.
+# Rebuilds every image in website/ from the 3D scene. Takes several hours on 4 CPU cores.
 # Needs: pip install bpy==5.2.6 pillow   (bpy is Blender as a Python package)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -15,4 +15,11 @@ $PY tower.py -- 0 36 1 1440 810 22 t_ > renders/tower.log
 for r in living bedroom bathroom kitchen terrace; do $PY apt.py -- final p_$r 5120 2560 28 $r.png; done
 $PY apt2.py -- final doll 2000 1500 48 s_doll.png > renders/s_doll.log
 for r in living kitchen bedroom bathroom balcony; do $PY apt2.py -- final p_$r 5120 2560 28 s_$r.png; done
+# The website: how far away each surface is, the two moving shots, the facade and the materials
+for r in living kitchen bedroom bathroom terrace; do $PY depth.py -- apt $r ${r}_depth.png; done
+for r in living kitchen bedroom bathroom balcony; do $PY depth.py -- apt2 $r s_${r}_depth.png; done
+$PY film.py -- evening 0 28 1 1600 900 14 e_
+$PY film.py -- flight 0 96 1 1600 900 14 f_
+$PY stills.py -- facade > renders/facade.log
+$PY stills.py -- apt; $PY stills.py -- apt2
 $PY pack.py

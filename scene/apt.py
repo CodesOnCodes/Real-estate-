@@ -4,7 +4,7 @@ a=sys.argv[sys.argv.index('--')+1:]; mode,cam,W,H_,SPP,out=a[0],a[1],int(a[2]),i
 TILE=mat('tile',rough=.2,tex='marble_01',scale=2.6,mul=(1.25,1.24,1.26),sat=.5,bump=.15)
 KNIT=mat('knit',rough=.5,tex='poly_wool_herringbone',scale=.3,bump=.6,mul=(1.1,.86,.68)); LINEN=mat('linen',rough=.5,tex='rough_linen',scale=.35,mul=(1.5,1.35,1.15),sat=0,bump=.35)
 VEL=mat('velvet',(.27,.2,.15),.75); VEL.node_tree.nodes['Principled BSDF'].inputs['Sheen Weight'].default_value=.6
-TERRY=mat('terry',rough=.5,tex='curly_teddy_natural',scale=.12,mul=(1.02,1,.98),bump=.8,sat=.25); PORC=mat('porcelain',(.86,.85,.83),.07); PAPER=mat('paper',(.8,.76,.68),.9)
+TERRY=mat('terry',rough=.5,tex='curly_teddy_natural',scale=.12,mul=(1.02,1,.98),bump=.8,sat=.25); PORC=mat('porcelain',(.86,.85,.83),.07);
 SCREEN=mat('screen',(.004,.004,.005),.09); DOOR=mat('door',rough=.3,tex='european_walnut_veneer_04',scale=1.2,mul=(.42,.34,.27),bump=.1,rot=(0,math.pi/2,0)); TEAK=mat('teak',rough=.4,tex='oak_veneer_01',scale=1.4,mul=(.85,.72,.58),bump=.3)
 GLOW=emit('glow',(1,.8,.58),5); MIRROR=mat('mirror',(.93,.93,.93),.0,1); ODR=mat('outfab',rough=.5,tex='rough_linen',scale=.4,mul=(1.25,1.12,.95),sat=0,bump=.5)
 X0,X1,Y0,Y1,Z=-4.6,4.6,-5.6,3.6,3.0
@@ -20,8 +20,6 @@ if not DOLL:
 H=Z+(0 if DOLL else .2); box(X1,-1.2,0,4.8,Y1,H,WALL,0); box(X1,Y0-.2,0,4.8,-2.1,H,WALL,0); box(X1,-2.1,2.4,4.8,-1.2,H,WALL,0); box(X0-.2,Y0-.2,0,X0,Y1,H,WALL,0); box(X0-.2,Y0-.2,0,10.6,Y0,H,WALL,0)
 box(X1-.015,Y0+.7,0,X1,-2.16,.09,CEIL,.002); box(X1-.015,-1.14,0,X1,Y1,.09,CEIL,.002)
 for q in((X1-.02,-2.16,0,X1+.22,-2.09,2.46),(X1-.02,-1.21,0,X1+.22,-1.14,2.46),(X1-.02,-2.1,2.39,X1+.22,-1.2,2.46)): box(*q,WAL,.003)
-def pane(x0,x1,y,z0,z1):
-    e=D.meshes.new('pane'); e.from_pydata([(x0,y,z0),(x1,y,z0),(x1,y,z1),(x0,y,z1)],[],[(0,1,2,3)]); e.materials.append(GLASS); link(D.objects.new('pane',e))
 # glazing
 for k in range(5):
     x=X0+(X1-X0)*k/4; box(x-.025,Y1-.09,0,x+.025,Y1,Z,BLK,.002)
@@ -30,15 +28,6 @@ box(X0,Y1-.09,0,X1,Y1,.05,BLK,.002); box(X0,Y1-.09,Z-.05,X1,Y1,Z+.1,BLK,.002)
 for k in (range(1,9) if DOLL else range(11)): pane(-7.6+k*1.9+.01,-7.6+(k+1)*1.9-.01,7.15,0,1.08)
 box(-4.8 if DOLL else -7.6,7.13,1.08,10.8 if DOLL else 13.3,7.172,1.1,BRASS,.003)
 # curtains
-def curtain(x0,x1,y,m,amp=.055,w=.15,ph=0):
-    n=int((x1-x0)/w*14); vs=[];fs=[]
-    for i in range(n+1):
-        for j in range(13):
-            z=.012+(Z-.03)*j/12; t=i/14*2*math.pi+ph; k=1-.25*j/12
-            vs.append((x0+(x1-x0)*i/n+.02*math.sin(t*2)*k,y+amp*k*math.sin(t)+.02*noise.noise(V((i*.05,j*.2,ph))),z))
-    for i in range(n):
-        for j in range(12): q=i*13+j; fs.append((q,q+13,q+14,q+1))
-    e=D.meshes.new('cur'); e.from_pydata(vs,[],fs); e.materials.append(m); [setattr(p,'use_smooth',True) for p in e.polygons]; link(D.objects.new('cur',e))
 curtain(X0+.05,X0+1.25,Y1-.25,SHEER); curtain(X1-1.25,X1-.05,Y1-.25,SHEER,ph=1)
 curtain(X0+.03,X0+.55,Y1-.42,WOOL,.05,.13); curtain(X1-.55,X1-.03,Y1-.42,WOOL,.05,.13,2)
 # left feature wall: marble panel and walnut slats
@@ -68,14 +57,6 @@ model('mid_century_lounge_chair',(-.95,1.95,.026),62); model('modern_arm_chair_0
 model('side_table_tall_01',(3.35,-1.25,0),0,.8); model('potted_plant_02',(3.35,-1.25,.61),40,.55)
 model('potted_plant_01',(-3.75,2.65,0),30,1.25); model('potted_plant_01',(3.6,3.0,0),200,1.0)
 # lived-in detail
-def books(x,y,z,n,rz=0,seed=1):
-    q=random.Random(seed); cs=[mat('bk%d%d'%(seed,i),c,.6) for i,c in enumerate(((.5,.46,.4),(.16,.1,.07),(.75,.72,.66),(.35,.13,.06),(.06,.08,.1)))]
-    for i in range(n):
-        w,d,h=.3-.02*i+q.uniform(-.01,.01),.22-.015*i,q.uniform(.022,.04); a=math.radians(rz+q.uniform(-7,7))
-        for dx,dz,mm,ww,hh in((0,0,cs[(i+seed)%5],w,h),(.006,.003,PAPER,w-.004,h-.006)):
-            o=box(-ww/2,-d/2+(.004 if dx else 0),0,ww/2,d/2+(.0015 if dx else 0),hh,mm,.0015); o.location=(x+dx*0,y,z+dz); o.rotation_euler=(0,0,a)
-        z+=h
-    return z
 z=books(1.05,1.22,.49,3,20,1); books(X0+.36,1.45,.68,4,85,2); books(1.62,.72,.49,2,-30,3)
 box(X0+.05,.33,1.02,X0+.085,1.8,1.86,SCREEN,.004)
 pipe([(3.95,-.98,.02),(3.98,-1.0,1.2),(3.8,-.8,1.95),(3.3,-.35,2.08),(3.0,-.1,1.9)],.011,BRASS); cyl(3.95,-.98,0,.03,.15,MAR)

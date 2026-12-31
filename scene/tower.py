@@ -160,5 +160,6 @@ from bpy_extras.object_utils import world_to_camera_view as wc
 FR=36
 for f in range(F0,F1,STEP):
     t=math.pi/2+2*math.pi*f/FR; r=236; o.location=(r*math.cos(t),r*math.sin(t),52); o.rotation_euler=(V((0,0,66))-o.location).to_track_quat('-Z','Y').to_euler(); bpy.context.view_layer.update()
-    ps=[(x,y,z) for z in(BASE+(NF-1)*FH-.35,TOP) for x,y in outline(NF-1,0,.75)[::4]]; v=[wc(S,o,V(p)) for p in ps]; print('BOX',f,*[round(k,4) for k in(min(p.x for p in v),1-max(p.y for p in v),max(p.x for p in v),1-min(p.y for p in v))],flush=True)
-    S.render.filepath=f'{B}renders/{OUT}{f:02d}.png'; bpy.ops.render.render(write_still=True)
+    for tag,fl in(('BOX',NF-1),('BOX12',11)):   # screen outline of each apartment that can be opened
+        a=ang(fl); ps=[(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),z) for z in(BASE+fl*FH-.35,BASE+(fl+1)*FH) for x,y in outline(fl,0,.75)[::4]]; v=[wc(S,o,V(p)) for p in ps]; print(tag,f,*[round(k,4) for k in(min(p.x for p in v),1-max(p.y for p in v),max(p.x for p in v),1-min(p.y for p in v))],flush=True)
+    if SPP: S.render.filepath=f'{B}renders/{OUT}{f:02d}.png'; bpy.ops.render.render(write_still=True)   # 0 samples: outlines only

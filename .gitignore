@@ -1,4 +1,4 @@
-scene/assets/
+scene/assets
 scene/renders/
 scene/tree_*.blend
 __pycache__/

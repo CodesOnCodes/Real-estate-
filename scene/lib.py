@@ -106,3 +106,23 @@ def loft(loops,m,loc,rz=0,p=2.6,n=72,cap=True):
     e=D.meshes.new('loft'); e.from_pydata(vs,[],fs); e.materials.append(m); [setattr(q,'use_smooth',len(q.vertices)==4) for q in e.polygons]; o=link(D.objects.new('loft',e)); o.location=loc; o.rotation_euler=(0,0,math.radians(rz)); return o
 def lamp(loc,e,c=(1,.77,.52),r=.06):
     l=D.lights.new('p','POINT'); l.energy=e; l.color=c; l.shadow_soft_size=r; o=link(D.objects.new('p',l)); o.location=loc
+PAPER=mat('paper',(.8,.76,.68),.9)
+def pane(x0,x1,y,z0,z1):
+    e=D.meshes.new('pane'); e.from_pydata([(x0,y,z0),(x1,y,z0),(x1,y,z1),(x0,y,z1)],[],[(0,1,2,3)]); e.materials.append(GLASS); link(D.objects.new('pane',e))
+def curtain(x0,x1,y,m,amp=.055,w=.15,ph=0):
+    n=int((x1-x0)/w*14); vs=[];fs=[]
+    for i in range(n+1):
+        for j in range(13):
+            z=.012+(Z-.03)*j/12; t=i/14*2*math.pi+ph; k=1-.25*j/12
+            vs.append((x0+(x1-x0)*i/n+.02*math.sin(t*2)*k,y+amp*k*math.sin(t)+.02*noise.noise(V((i*.05,j*.2,ph))),z))
+    for i in range(n):
+        for j in range(12): q=i*13+j; fs.append((q,q+13,q+14,q+1))
+    e=D.meshes.new('cur'); e.from_pydata(vs,[],fs); e.materials.append(m); [setattr(p,'use_smooth',True) for p in e.polygons]; link(D.objects.new('cur',e))
+def books(x,y,z,n,rz=0,seed=1):
+    q=random.Random(seed); cs=[mat('bk%d%d'%(seed,i),c,.6) for i,c in enumerate(((.5,.46,.4),(.16,.1,.07),(.75,.72,.66),(.35,.13,.06),(.06,.08,.1)))]
+    for i in range(n):
+        w,d,h=.3-.02*i+q.uniform(-.01,.01),.22-.015*i,q.uniform(.022,.04); a=math.radians(rz+q.uniform(-7,7))
+        for dx,dz,mm,ww,hh in((0,0,cs[(i+seed)%5],w,h),(.006,.003,PAPER,w-.004,h-.006)):
+            o=box(-ww/2,-d/2+(.004 if dx else 0),0,ww/2,d/2+(.0015 if dx else 0),hh,mm,.0015); o.location=(x+dx*0,y,z+dz); o.rotation_euler=(0,0,a)
+        z+=h
+    return z

@@ -29,7 +29,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #plan::before{content:'';position:absolute;inset:-60px;background:var(--plan) center/cover;filter:blur(34px) brightness(.8)}
 #fit img{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 7%,#000 93%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000) intersect,linear-gradient(#0000,#000 7%,#000 93%,#0000)}
 #fit img{width:100%;height:100%;display:block}
-.tag{position:absolute;left:0;top:0;background:#1d1712e6;box-shadow:0 3px 14px #0006;padding:0 18px}
+.tag{touch-action:none;position:absolute;left:0;top:0;background:#1d1712e6;box-shadow:0 3px 14px #0006;padding:0 18px}
 .tag:hover,.tag:focus-visible{background:#f1e6d6;color:#1d1712}
 #fit .tag{transform:translate(-50%,-50%)}
 .box{position:absolute;left:0;top:0;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 1px #0004,0 0 24px #ffd9a088;pointer-events:none}
@@ -47,8 +47,10 @@ nav{overflow-x:auto;scrollbar-width:none}nav button{flex:none}
 <h1 id="title">Oceanfront residences</h1><p id="hint"></p><button id="back"></button><a id="site" href="../index.html" aria-label="Back to the website">Back<span> to the website</span></a>
 <div id="spots"></div><nav id="nav" aria-label="Rooms"></nav><nav id="homes" aria-label="Apartments"></nav>
 <div id="msg" role="status">Loading the tower…</div>
+<script src="../frames.js"></script>
 <script>
 {
+const V='?v=2',SPACE=/*SPACE*/{"tower": {"cols": 8, "rows": 8, "w": 256, "h": 144, "lens": 25.0, "cam": [[0.0, 285.0, 100.0, -0.0, -0.9888, -0.1492], [-29.791, 283.439, 100.0, 0.1034, -0.9834, -0.1492], [-59.255, 278.772, 100.0, 0.2056, -0.9672, -0.1492], [-88.07, 271.051, 100.0, 0.3056, -0.9404, -0.1492], [-115.92, 260.36, 100.0, 0.4022, -0.9033, -0.1492], [-142.5, 246.817, 100.0, 0.4944, -0.8563, -0.1492], [-167.519, 230.57, 100.0, 0.5812, -0.8, -0.1492], [-190.702, 211.796, 100.0, 0.6616, -0.7348, -0.1492], [-211.796, 190.702, 100.0, 0.7348, -0.6616, -0.1492], [-230.57, 167.519, 100.0, 0.8, -0.5812, -0.1492], [-246.817, 142.5, 100.0, 0.8563, -0.4944, -0.1492], [-260.36, 115.92, 100.0, 0.9033, -0.4022, -0.1492], [-271.051, 88.07, 100.0, 0.9404, -0.3056, -0.1492], [-278.772, 59.255, 100.0, 0.9672, -0.2056, -0.1492], [-283.439, 29.791, 100.0, 0.9834, -0.1034, -0.1492], [-285.0, 0.0, 100.0, 0.9888, -0.0, -0.1492], [-283.439, -29.791, 100.0, 0.9834, 0.1034, -0.1492], [-278.772, -59.255, 100.0, 0.9672, 0.2056, -0.1492], [-271.051, -88.07, 100.0, 0.9404, 0.3056, -0.1492], [-260.36, -115.92, 100.0, 0.9033, 0.4022, -0.1492], [-246.817, -142.5, 100.0, 0.8563, 0.4944, -0.1492], [-230.57, -167.519, 100.0, 0.8, 0.5812, -0.1492], [-211.796, -190.702, 100.0, 0.7348, 0.6616, -0.1492], [-190.702, -211.796, 100.0, 0.6616, 0.7348, -0.1492], [-167.519, -230.57, 100.0, 0.5812, 0.8, -0.1492], [-142.5, -246.817, 100.0, 0.4944, 0.8563, -0.1492], [-115.92, -260.36, 100.0, 0.4022, 0.9033, -0.1492], [-88.07, -271.051, 100.0, 0.3056, 0.9404, -0.1492], [-59.255, -278.772, 100.0, 0.2056, 0.9672, -0.1492], [-29.791, -283.439, 100.0, 0.1034, 0.9834, -0.1492], [-0.0, -285.0, 100.0, 0.0, 0.9888, -0.1492], [29.791, -283.439, 100.0, -0.1034, 0.9834, -0.1492], [59.255, -278.772, 100.0, -0.2056, 0.9672, -0.1492], [88.07, -271.051, 100.0, -0.3056, 0.9404, -0.1492], [115.92, -260.36, 100.0, -0.4022, 0.9033, -0.1492], [142.5, -246.817, 100.0, -0.4944, 0.8563, -0.1492], [167.519, -230.57, 100.0, -0.5812, 0.8, -0.1492], [190.702, -211.796, 100.0, -0.6616, 0.7348, -0.1492], [211.796, -190.702, 100.0, -0.7348, 0.6616, -0.1492], [230.57, -167.519, 100.0, -0.8, 0.5812, -0.1492], [246.817, -142.5, 100.0, -0.8563, 0.4944, -0.1492], [260.36, -115.92, 100.0, -0.9033, 0.4022, -0.1492], [271.051, -88.07, 100.0, -0.9404, 0.3056, -0.1492], [278.772, -59.255, 100.0, -0.9672, 0.2056, -0.1492], [283.439, -29.791, 100.0, -0.9834, 0.1034, -0.1492], [285.0, -0.0, 100.0, -0.9888, -0.0, -0.1492], [283.439, 29.791, 100.0, -0.9834, -0.1034, -0.1492], [278.772, 59.255, 100.0, -0.9672, -0.2056, -0.1492], [271.051, 88.07, 100.0, -0.9404, -0.3056, -0.1492], [260.36, 115.92, 100.0, -0.9033, -0.4022, -0.1492], [246.817, 142.5, 100.0, -0.8563, -0.4944, -0.1492], [230.57, 167.519, 100.0, -0.8, -0.5812, -0.1492], [211.796, 190.702, 100.0, -0.7348, -0.6616, -0.1492], [190.702, 211.796, 100.0, -0.6616, -0.7348, -0.1492], [167.519, 230.57, 100.0, -0.5812, -0.8, -0.1492], [142.5, 246.817, 100.0, -0.4944, -0.8563, -0.1492], [115.92, 260.36, 100.0, -0.4022, -0.9033, -0.1492], [88.07, 271.051, 100.0, -0.3056, -0.9404, -0.1492], [59.255, 278.772, 100.0, -0.2056, -0.9672, -0.1492], [29.791, 283.439, 100.0, -0.1034, -0.9834, -0.1492]]}}/**/,small=Math.min(screen.width,screen.height)<700;   // raise V whenever pictures change
 // Positions are in metres and match the camera positions in the 3D scene. +y faces the sea.
 const HOMES=[
  {id:'penthouse',name:'Penthouse',floor:34,dir:'',key:'BOX',info:'About 135 m², 1 bedroom, wide sea terrace',rooms:[
@@ -63,9 +65,9 @@ const HOMES=[
   {id:'shoreline-bedroom',name:'Bedroom',x:5,y:2.2,yaw:3.15,to:[['shoreline-living',3.5,-.6],['shoreline-balcony',5.2,3.5]]},
   {id:'shoreline-bathroom',name:'Bathroom',x:5.15,y:-2.95,yaw:1.75,to:[['shoreline-kitchen',3.4,-2.6]]},
   {id:'shoreline-balcony',name:'Balcony',x:.9,y:4.35,yaw:-1.4,to:[['shoreline-living',-1.9,3.1],['shoreline-bedroom',4.6,3.6]]}]}];
-const PTS=HOMES.flatMap((h,k)=>h.rooms.map(p=>({...p,home:k,src:h.dir+p.id.replace('shoreline-','')+'.jpg'})));
+const PTS=HOMES.flatMap((h,k)=>h.rooms.map(p=>({...p,home:k,src:h.dir+p.id.replace('shoreline-','')})));
 const SPOT=/*PLAN*/{"kitchen": [0.689, 0.317], "living": [0.5733, 0.511], "terrace": [0.6586, 0.7713], "bedroom": [0.3033, 0.4428], "bathroom": [0.3006, 0.2657], "shoreline-kitchen": [0.587, 0.2645], "shoreline-living": [0.6278, 0.5265], "shoreline-balcony": [0.55, 0.771], "shoreline-bedroom": [0.3075, 0.5015], "shoreline-bathroom": [0.3394, 0.281]};
-const BOX=/*BOX*/{"BOX": [[0.4317, 0.0493, 0.5648, 0.1277], [0.4312, 0.0442, 0.5653, 0.1284], [0.4314, 0.0397, 0.5666, 0.1295], [0.4324, 0.0358, 0.5667, 0.1308], [0.4346, 0.0331, 0.5651, 0.1338], [0.4382, 0.0313, 0.5621, 0.1361], [0.4429, 0.0308, 0.5579, 0.1377], [0.4486, 0.0315, 0.5547, 0.1385], [0.4551, 0.033, 0.5516, 0.1385], [0.4548, 0.0345, 0.5485, 0.1381], [0.4471, 0.0332, 0.5486, 0.1383], [0.4407, 0.0327, 0.5507, 0.1383], [0.4358, 0.0332, 0.5527, 0.138], [0.4324, 0.0347, 0.5575, 0.1372], [0.4309, 0.0372, 0.5624, 0.1357], [0.4308, 0.0399, 0.5663, 0.1336], [0.4323, 0.0421, 0.5685, 0.1307], [0.4349, 0.0442, 0.5693, 0.1273], [0.4348, 0.046, 0.5687, 0.1252], [0.4334, 0.0451, 0.5683, 0.1291], [0.4333, 0.0436, 0.5688, 0.1324], [0.4347, 0.0419, 0.5686, 0.1352], [0.4374, 0.0377, 0.5675, 0.1371], [0.4412, 0.0344, 0.5651, 0.1383], [0.4447, 0.0322, 0.5612, 0.1386], [0.4476, 0.031, 0.5558, 0.1382], [0.4505, 0.031, 0.5494, 0.1371], [0.4521, 0.0317, 0.542, 0.1361], [0.4501, 0.0314, 0.5479, 0.137], [0.4479, 0.0312, 0.5546, 0.1374], [0.4439, 0.0317, 0.5603, 0.137], [0.4382, 0.0329, 0.5647, 0.1359], [0.434, 0.035, 0.5678, 0.1342], [0.4316, 0.038, 0.5691, 0.1322], [0.4307, 0.042, 0.5691, 0.1306], [0.4312, 0.0465, 0.5675, 0.1291]], "BOX12": [[0.4306, 0.5784, 0.5688, 0.6058], [0.4335, 0.5784, 0.5695, 0.6059], [0.4377, 0.5784, 0.569, 0.606], [0.4433, 0.5783, 0.5667, 0.606], [0.449, 0.5783, 0.5627, 0.6061], [0.4508, 0.5783, 0.5575, 0.6061], [0.4518, 0.5783, 0.5507, 0.606], [0.4481, 0.5783, 0.5432, 0.606], [0.4444, 0.5783, 0.5488, 0.6061], [0.4413, 0.5783, 0.5555, 0.6061], [0.4387, 0.5783, 0.5611, 0.6061], [0.4355, 0.5783, 0.5657, 0.6061], [0.433, 0.5783, 0.5687, 0.606], [0.432, 0.5784, 0.5702, 0.6059], [0.4324, 0.5784, 0.5704, 0.6058], [0.4338, 0.5785, 0.5696, 0.6056], [0.4329, 0.5786, 0.5689, 0.6055], [0.4313, 0.5785, 0.5703, 0.6057], [0.4305, 0.5784, 0.5705, 0.6058], [0.431, 0.5783, 0.5693, 0.606], [0.433, 0.5783, 0.5662, 0.606], [0.4366, 0.5783, 0.5614, 0.6061], [0.4414, 0.5783, 0.5551, 0.6061], [0.4474, 0.5783, 0.5504, 0.6061], [0.454, 0.5783, 0.5487, 0.6061], [0.4538, 0.5783, 0.5494, 0.6061], [0.4462, 0.5783, 0.553, 0.6061], [0.4398, 0.5783, 0.5564, 0.6061], [0.4347, 0.5783, 0.5593, 0.6061], [0.4315, 0.5783, 0.5617, 0.606], [0.4298, 0.5784, 0.5649, 0.6059], [0.4296, 0.5785, 0.5671, 0.6057], [0.4304, 0.5785, 0.568, 0.6056], [0.4311, 0.5785, 0.5675, 0.6056], [0.4297, 0.5785, 0.5661, 0.6057], [0.4295, 0.5785, 0.5672, 0.6057]]};
+const BOX=/*BOX*/{"BOX": [[0.4507, 0.1494, 0.5467, 0.1817], [0.4504, 0.1486, 0.5468, 0.1818], [0.4502, 0.1478, 0.5476, 0.1819], [0.4503, 0.1471, 0.5481, 0.1821], [0.4505, 0.1465, 0.5483, 0.1823], [0.451, 0.1459, 0.5482, 0.1825], [0.4519, 0.1455, 0.5475, 0.183], [0.453, 0.1451, 0.5466, 0.1834], [0.4545, 0.1448, 0.5452, 0.1837], [0.4563, 0.1447, 0.5436, 0.184], [0.4585, 0.1446, 0.5417, 0.1842], [0.4609, 0.1447, 0.5403, 0.1843], [0.4635, 0.1448, 0.539, 0.1844], [0.4663, 0.1451, 0.5376, 0.1844], [0.4693, 0.1454, 0.5362, 0.1844], [0.4675, 0.1456, 0.5349, 0.1843], [0.4641, 0.1453, 0.5346, 0.1843], [0.461, 0.1452, 0.5354, 0.1843], [0.4582, 0.1451, 0.5364, 0.1844], [0.4557, 0.1451, 0.5372, 0.1843], [0.4537, 0.1452, 0.5382, 0.1843], [0.4521, 0.1454, 0.5401, 0.1842], [0.4509, 0.1457, 0.5426, 0.184], [0.4502, 0.1461, 0.5447, 0.1838], [0.4499, 0.1466, 0.5466, 0.1835], [0.4499, 0.147, 0.5481, 0.1832], [0.4505, 0.1473, 0.5491, 0.1828], [0.4513, 0.1476, 0.5498, 0.1823], [0.4524, 0.148, 0.5501, 0.1818], [0.4535, 0.1483, 0.55, 0.1813], [0.4529, 0.1485, 0.5496, 0.1811], [0.4522, 0.1484, 0.5493, 0.1817], [0.4518, 0.1482, 0.5496, 0.1822], [0.4517, 0.148, 0.5497, 0.1827], [0.452, 0.1477, 0.5497, 0.1832], [0.4527, 0.1475, 0.5496, 0.1836], [0.4537, 0.1468, 0.5491, 0.1839], [0.4551, 0.1462, 0.5484, 0.1841], [0.4568, 0.1457, 0.5473, 0.1843], [0.4585, 0.1453, 0.5459, 0.1844], [0.4599, 0.145, 0.544, 0.1844], [0.4611, 0.1448, 0.5419, 0.1844], [0.4624, 0.1446, 0.5393, 0.1843], [0.4637, 0.1447, 0.5365, 0.1841], [0.465, 0.1447, 0.5334, 0.1839], [0.4654, 0.1448, 0.5302, 0.1838], [0.4646, 0.1448, 0.5328, 0.1839], [0.4636, 0.1447, 0.536, 0.1841], [0.4628, 0.1447, 0.5388, 0.1841], [0.4618, 0.1447, 0.5414, 0.1841], [0.4597, 0.1448, 0.5438, 0.184], [0.457, 0.145, 0.5458, 0.1839], [0.4549, 0.1452, 0.5474, 0.1837], [0.4529, 0.1456, 0.5488, 0.1834], [0.4515, 0.146, 0.5497, 0.1831], [0.4507, 0.1465, 0.55, 0.1828], [0.45, 0.1471, 0.5502, 0.1826], [0.4499, 0.1477, 0.5497, 0.1824], [0.4501, 0.1484, 0.549, 0.1821], [0.4506, 0.1492, 0.5479, 0.1819]], "BOX12": [[0.4528, 0.5046, 0.5468, 0.5451], [0.4538, 0.504, 0.5472, 0.5455], [0.4551, 0.5035, 0.5472, 0.5459], [0.4568, 0.5031, 0.5469, 0.5462], [0.4589, 0.5028, 0.5461, 0.5467], [0.4612, 0.5025, 0.5451, 0.5471], [0.4639, 0.5024, 0.5436, 0.5474], [0.4655, 0.5024, 0.5417, 0.5475], [0.4664, 0.5024, 0.5395, 0.5476], [0.4669, 0.5025, 0.5369, 0.5475], [0.4673, 0.5026, 0.5341, 0.5473], [0.4659, 0.5026, 0.5311, 0.5471], [0.4644, 0.5025, 0.5295, 0.5473], [0.463, 0.5024, 0.5325, 0.5475], [0.4615, 0.5024, 0.5353, 0.5477], [0.4603, 0.5025, 0.538, 0.5479], [0.4592, 0.5026, 0.5404, 0.5479], [0.4582, 0.5029, 0.5425, 0.5479], [0.4569, 0.5033, 0.5443, 0.5477], [0.4556, 0.5038, 0.5456, 0.5474], [0.4547, 0.5044, 0.5468, 0.5469], [0.4541, 0.505, 0.5475, 0.5463], [0.4538, 0.5057, 0.5478, 0.5456], [0.4539, 0.5059, 0.5478, 0.5448], [0.4543, 0.5061, 0.5476, 0.5439], [0.455, 0.5063, 0.5471, 0.5429], [0.455, 0.5061, 0.5467, 0.5419], [0.4544, 0.5057, 0.5471, 0.5423], [0.4536, 0.5053, 0.5476, 0.5433], [0.4531, 0.5049, 0.548, 0.5443], [0.4528, 0.5046, 0.5478, 0.5452], [0.4528, 0.5043, 0.5474, 0.546], [0.4533, 0.5041, 0.5465, 0.5467], [0.4541, 0.5038, 0.5452, 0.5472], [0.4552, 0.5034, 0.5435, 0.5477], [0.4567, 0.5032, 0.5414, 0.548], [0.4586, 0.503, 0.5389, 0.5481], [0.4607, 0.5029, 0.5361, 0.5482], [0.4631, 0.5028, 0.5344, 0.5481], [0.4657, 0.5029, 0.5336, 0.548], [0.4685, 0.503, 0.533, 0.5478], [0.4711, 0.5032, 0.5328, 0.5478], [0.4679, 0.503, 0.5342, 0.548], [0.4649, 0.5029, 0.5357, 0.5482], [0.4619, 0.5027, 0.537, 0.5482], [0.4594, 0.5026, 0.5384, 0.5481], [0.4572, 0.5026, 0.5396, 0.5478], [0.4554, 0.5026, 0.5407, 0.5474], [0.4541, 0.5027, 0.5417, 0.5469], [0.453, 0.503, 0.5429, 0.5462], [0.4524, 0.5033, 0.5442, 0.5454], [0.4521, 0.5037, 0.5451, 0.5446], [0.4522, 0.5042, 0.5458, 0.5436], [0.4526, 0.5048, 0.5461, 0.5434], [0.453, 0.5055, 0.5461, 0.5431], [0.4532, 0.5062, 0.5458, 0.5429], [0.4527, 0.507, 0.5451, 0.5431], [0.4522, 0.5068, 0.5449, 0.5436], [0.4521, 0.506, 0.5455, 0.5442], [0.4523, 0.5052, 0.5462, 0.5447]]};
 const EYE=1.55,$=i=>document.getElementById(i),cv=$('view'),msg=$('msg'),gl=cv.getContext('webgl',{preserveDrawingBuffer:true});
 let cur=0,yaw=PTS[0].yaw,stage='building',home=0,pitch=-.08,fov=1.5,tex=null,busy=false,vy=0,vp=0;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -82,8 +84,15 @@ if(gl){
  gl.enableVertexAttribArray(0);gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);gl.useProgram(p);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
  for(const k of['s','r'])U[k]=gl.getUniformLocation(p,k);
 }
-const cache={};
-const load=i=>cache[i]??=new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=()=>{delete cache[i];no()};m.src=PTS[i].src});
+const refresh=()=>new Promise(requestAnimationFrame);
+async function picture(i,size,strips){   // decoded in the background, then handed over in strips so turning never stalls
+ const g=await Frames.ask(PTS[i].src+size+'.webp'+V,{decode:true,strips});if(g.w>gl.getParameter(gl.MAX_TEXTURE_SIZE)){g.s.forEach(m=>m.close());throw Error('too large')}
+ const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,g.w,g.h,0,gl.RGB,gl.UNSIGNED_BYTE,null);
+ for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ for(let k=0;k<strips;k++){gl.bindTexture(gl.TEXTURE_2D,t);gl.texSubImage2D(gl.TEXTURE_2D,0,0,g.h/strips*k,gl.RGB,gl.UNSIGNED_BYTE,g.s[k]);g.s[k].close();gl.bindTexture(gl.TEXTURE_2D,tex);if(strips>4)await refresh()}
+ return t}
+const show=t=>{if(tex)gl.deleteTexture(tex);tex=t;gl.bindTexture(gl.TEXTURE_2D,tex);paint()};
+let visit=0;
 function scale(){const h=Math.tan(fov/2),a=innerWidth/innerHeight;return a>1?[h*Math.min(1,a/1.5)*1.0,h*Math.min(1,a/1.5)/a]:[h*.72,h*.72/a]}
 function draw(){
  const d=Math.min(devicePixelRatio||1,2),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);
@@ -106,14 +115,11 @@ async function go(i,first){
  if(busy){next=i;return}busy=true;vy=vp=0;
  msg.textContent=first?'Opening the '+PTS[i].name.toLowerCase()+'…':'';msg.classList.remove('off');
  try{
-  const [m]=await Promise.all([load(i),new Promise(r=>setTimeout(r,first||still?0:350))]);
-  const max=gl.getParameter(gl.MAX_TEXTURE_SIZE);let im=m;
-  if(m.width>max){im=document.createElement('canvas');im.width=max;im.height=max/2;im.getContext('2d').drawImage(m,0,0,max,max/2)}
-  tex??=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
-  for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  const [t]=await Promise.all([picture(i,'_s',2),new Promise(r=>setTimeout(r,first||still?0:350))]);show(t);
+  const v=++visit;picture(i,small?'_m':'',16).then(t=>v===visit?show(t):gl.deleteTexture(t)).catch(()=>{});   // the full picture follows
   cur=i;msg.classList.add('off');
  }catch{if(first)msg.textContent='The room could not be loaded. Check your connection and reload.';else msg.classList.add('off')}
- busy=false;menu();paint();if(next>=0){const n=next;next=-1;if(n!==cur)return go(n)}PTS[i].to.forEach(t=>load(ix(t[0])).catch(()=>{}));
+ busy=false;menu();paint();if(next>=0){const n=next;next=-1;if(n!==cur)return go(n)}PTS[i].to.forEach(t=>Frames.ask(PTS[ix(t[0])].src+'_s.webp'+V,{keep:true}).catch(()=>{}));
 }
 function menu(){
  [...$('nav').children].forEach(b=>{const on=b.id==='go-'+PTS[cur].id;b.setAttribute('aria-pressed',on);if(on)$('nav').scrollLeft=b.offsetLeft-($('nav').clientWidth-b.offsetWidth)/2});
@@ -124,38 +130,38 @@ const btn=(cls,id,text,to)=>{const b=document.createElement('button');b.classNam
 function setHome(k){
  const h=HOMES[k];if($('nav').dataset.home===h.id)return;$('nav').dataset.home=h.id;
  $('nav').replaceChildren(...h.rooms.map(p=>btn('','go-'+p.id,p.name,p.id)));
- $('planimg').src=h.dir+'plan.jpg';$('planimg').alt=`${h.name} apartment seen from above with the roof off`;$('plan').style.setProperty('--plan',`url(${h.dir}plan.jpg)`);
+ $('planimg').src=h.dir+'plan.webp'+V;$('planimg').alt=`${h.name} apartment seen from above with the roof off`;$('plan').style.setProperty('--plan',`url(${h.dir}plan.webp${V})`);
  $('fit').querySelectorAll('.tag').forEach(b=>b.remove());
  $('fit').append(...h.rooms.map(p=>{const b=btn('tag','room-'+p.id,p.name,p.id);b.style.left=SPOT[p.id][0]*100+'%';b.style.top=SPOT[p.id][1]*100+'%';return b}));
  [...$('homes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
 }
 $('homes').append(...HOMES.map(h=>btn('','plan-'+h.id,h.name,h.id)));
 const MARK=HOMES.map(h=>{const box=document.createElement('div');box.className='box';const tag=btn('tag','open-'+h.id,`${h.name}, floor ${h.floor}`,h.id);$('b').append(box,tag);return{h,box,tag}});
-// The tower: 36 rendered angles, 10 degrees apart.
-const N=36,tw=$('tower'),g=tw.getContext('2d'),fr=[];let ang=31,tx=null;
-const near=()=>{const a=((Math.round(ang)%N)+N)%N;for(let d=0;d<=N/2;d++)for(const k of[a-d,a+d]){const q=(k+N)%N;if(fr[q])return q}return-1};
-function spin(){
- if(stage!=='building')return;const d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight,k=near();if(k<0)return;
- if(tw.width!==Math.round(W*d)||tw.height!==Math.round(H*d)){tw.width=Math.round(W*d);tw.height=Math.round(H*d)}
- const pad=H>W?60:0,s=Math.max(W/16,(H-pad)/9),w=16*s,h2=9*s,x=(W-w)/2,y=H>W?pad:(H-h2)*.35;
- g.imageSmoothingQuality='high';g.drawImage(fr[k],x*d,y*d,w*d,h2*d);if(pad)g.drawImage(fr[k],0,0,fr[k].width,2,x*d,0,w*d,pad*d+1);
+// The tower: 60 rendered angles, 6 degrees apart, with the movement between them filled in by frames.js.
+const N=60,tw=$('tower');let ang=52,push=0,aim=null,tx=null,turning=false,some=false;
+const lay=()=>{const W=innerWidth,H=innerHeight,pad=H>W?60:0,s=Math.max(W/16,(H-pad)/9),w=16*s,h=9*s;return{W,H,w,h,x:(W-w)/2,y:H>W?pad:(H-h)*.35}};
+const play=Frames(tw,{count:N,loop:true,start:52,small,url:i=>`building/${String(i).padStart(2,'0')}.webp${V}`,space:SPACE.tower&&{...SPACE.tower,src:'building/space.webp'+V},wake:()=>spin(),
+ place:cw=>{const l=lay(),d=cw/l.W;return[l.x*d,l.y*d,l.w*d,l.h*d]},
+ progress:p=>{some=true;if(stage==='building'){msg.classList.add('off');$('hint').textContent=p<1?`Loading the tower, ${Math.round(p*100)}%`:HINT.building}},full:()=>{if(!some)msg.textContent='The building could not be loaded. Check your connection and reload.'}});
+if(!play)msg.textContent='The tower needs WebGL. Turn on hardware acceleration or try another browser.';
+function spin(){if(!turning&&play){turning=true;requestAnimationFrame(turnTower)}}
+function turnTower(){
+ turning=false;if(stage!=='building')return;
+ if(aim!==null){ang+=(aim-ang)*.16;if(Math.abs(aim-ang)<.01){ang=aim;aim=null}}else if(tx===null&&!still){ang+=push;push*=.94;if(Math.abs(push)<.012)push=0}else if(still)push=0;
+ const rest=tx===null&&!push&&aim===null,more=play.draw(ang,rest);if(more||!rest&&tx===null)spin();
+ if(play.at===undefined)return;const l=lay(),q=((play.at%N)+N)%N,k=Math.floor(q),t=q-k;
  for(const{h,box,tag}of MARK){
-  const b=BOX[h.key][k],l=x+b[0]*w-6,t=y+b[1]*h2-4,r=x+b[2]*w+6,m=y+b[3]*h2+4;
-  Object.assign(box.style,{transform:`translate(${l}px,${t}px)`,width:r-l+'px',height:m-t+'px'});
-  const c=tag.offsetWidth,side=r+14+c<W-12;tag.style.transform=side?`translate(${r+14}px,${(t+m)/2-22}px)`:`translate(${(W-c)/2}px,${m+12}px)`;
+  const A=BOX[h.key][k],B=BOX[h.key][(k+1)%N],b=A.map((v,i)=>v+(B[i]-v)*t),L=l.x+b[0]*l.w-6,T=l.y+b[1]*l.h-4,R=l.x+b[2]*l.w+6,M=l.y+b[3]*l.h+4;
+  Object.assign(box.style,{transform:`translate(${L}px,${T}px)`,width:R-L+'px',height:M-T+'px'});
+  const c=tag.offsetWidth,side=R+14+c<l.W-12;tag.style.transform=side?`translate(${R+14}px,${(T+M)/2-22}px)`:`translate(${(l.W-c)/2}px,${M+12}px)`;
  }
 }
-async function frames(){
- let n=0;const one=k=>new Promise(ok=>{const i=new Image();i.onload=()=>{fr[k]=i;n++;if(stage==='building'){spin();$('hint').textContent=n<N?`Loading the tower, ${Math.round(n/N*100)}%`:HINT.building;if(k===31||n===1)msg.classList.add('off')}ok()};i.onerror=()=>{ok()};i.src=`building/${String(k).padStart(2,'0')}.jpg`});
- await one(31);const q=[...Array(N).keys()].filter(k=>k!==31).sort((a,b)=>(a%4)-(b%4));
- await Promise.all([1,2,3,4,5,6].map(async()=>{while(q.length)await one(q.shift())}));
- if(!n)msg.textContent='The building could not be loaded. Check your connection and reload.';else if(stage==='building')$('hint').textContent=HINT.building;
-}
 const HINT={building:'Drag to turn the tower, then select an apartment'};
-tw.onpointerdown=e=>{tx=e.clientX;tw.setPointerCapture(e.pointerId)};
-tw.onpointermove=e=>{if(tx===null)return;ang+=(e.clientX-tx)/Math.max(14,innerWidth/40);tx=e.clientX;spin()};
-tw.onpointerup=tw.onpointercancel=()=>{tx=null};
-tw.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();ang+=k;spin()}};
+let from=0,slid=false;const area=$('b');   // a drag may start on a label too; it only counts as a tap when the finger hardly moved
+area.onpointerdown=e=>{tx=from=e.clientX;slid=false;push=0;aim=null};
+area.onpointermove=e=>{if(tx===null)return;if(!slid){if(Math.abs(e.clientX-from)<7)return;slid=true;tx=e.clientX;area.setPointerCapture(e.pointerId)}const d=(e.clientX-tx)/Math.max(9,innerWidth/66);ang+=d;push=push*.6+d*.4;tx=e.clientX;spin()};
+area.onpointerup=area.onpointercancel=()=>{tx=null;spin()};area.addEventListener('click',e=>{if(slid){e.stopPropagation();e.preventDefault();slid=false}},true);
+tw.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();push=0;aim=Math.round(aim??ang)+k*2;spin()}};
 $('back').onclick=()=>{location.hash=stage==='room'?HOMES[home].id:'building'};
 function route(){
  const h=location.hash.slice(1),k=ix(h),a=HOMES.findIndex(q=>q.id===h);stage=k>=0?'room':a>=0?'plan':'building';
@@ -163,7 +169,7 @@ function route(){
  $('title').textContent=stage==='building'?'Oceanfront residences':`${HOMES[home].name}, floor ${HOMES[home].floor}`;$('homes').hidden=stage!=='plan';$('hint').classList.toggle('up',stage==='plan');
  const inside=stage==='room';$('b').hidden=stage!=='building';$('plan').hidden=stage!=='plan';$('back').hidden=stage==='building';$('site').hidden=stage!=='building';$('back').textContent=inside?'Floor plan':'Building';
  cv.style.visibility=inside?'':'hidden';$('nav').hidden=$('spots').hidden=!inside;$('hint').hidden=inside;$('hint').textContent=stage==='plan'?HOMES[home].info:HINT[stage]||'';
- if(!inside){if(stage==='plan'||fr.length)msg.classList.add('off');spin();return}
+ if(!inside){if(stage==='plan'||some)msg.classList.add('off');spin();return}
  if(!gl){msg.textContent='The rooms need WebGL. Turn on hardware acceleration or try another browser.';msg.classList.remove('off');return}
  if(!keep){yaw=PTS[k].yaw;pitch=-.12}keep=false;go(k,!tex);
 }
@@ -176,6 +182,6 @@ cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);gap=0;drag=ptr.siz
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
 cv.onkeydown=e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(k){e.preventDefault();turn(...k)}else if(e.key==='+'||e.key==='=')zoom(.9);else if(e.key==='-')zoom(1.1)};
 addEventListener('resize',()=>{paint();spin()});addEventListener('hashchange',route);
-route();frames();
+route();play?.load();
 }
 </script></body></html>

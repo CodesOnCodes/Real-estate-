@@ -11,15 +11,22 @@ $PY fetch.py 4k h:kloppenheim_06_puresky m:alarm_clock_01 m:book_encyclopedia_se
 # The cloth-simulated cushions and bedding are included as soft_*.blend.
 # To simulate them again: $PY cloth.py bags; $PY cloth.py bed
 $PY apt.py -- final doll 2000 1500 48 doll.png > renders/doll.log
-$PY tower.py -- 0 36 1 1440 810 22 t_ > renders/tower.log
+$PY tower.py -- 0 60 1 1440 810 10 t_ > renders/tower.log
 for r in living bedroom bathroom kitchen terrace; do $PY apt.py -- final p_$r 5120 2560 28 $r.png; done
 $PY apt2.py -- final doll 2000 1500 48 s_doll.png > renders/s_doll.log
 for r in living kitchen bedroom bathroom balcony; do $PY apt2.py -- final p_$r 5120 2560 28 s_$r.png; done
 # The website: how far away each surface is, the two moving shots, the facade and the materials
 for r in living kitchen bedroom bathroom terrace; do $PY depth.py -- apt $r ${r}_depth.png; done
 for r in living kitchen bedroom bathroom balcony; do $PY depth.py -- apt2 $r s_${r}_depth.png; done
-$PY film.py -- evening 0 28 1 1600 900 14 e_
-$PY film.py -- flight 0 96 1 1600 900 14 f_
+$PY film.py -- evening 0 16 1 1600 900 14 e_
+$PY film.py -- flight 0 72 1 1600 900 10 f_
+# How far away everything is in each of those frames, so the website can draw the movement between them
+for k in flight evening tower; do $PY flow.py -- $k; done
+# The resort as seen from each home, then placed in that home's windows
+$PY outside.py -- penthouse 5120 9; $PY outside.py -- shoreline 5120 9
+mkdir -p renders/old
+for r in living kitchen bedroom bathroom terrace; do cp renders/$r.png renders/old/; $PY window.py -- apt $r 28; done
+for r in living kitchen bedroom bathroom balcony; do cp renders/s_$r.png renders/old/; $PY window.py -- apt2 $r 28; done
 $PY stills.py -- facade > renders/facade.log
 $PY stills.py -- apt; $PY stills.py -- apt2
 $PY pack.py

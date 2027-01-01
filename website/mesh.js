@@ -1,7 +1,9 @@
 // Background worker: turns a room's depth picture into a 3D surface.
 // Where one thing stands in front of another, the surface is cut, and the part hidden behind it is filled in from its surroundings.
 const GAP=.03,DEEP=60,FAR=1500;
-onmessage=({data:{id,px,col,DW,DH,W,H}})=>{
+const read=async(url,w,h)=>{const m=await createImageBitmap(await(await fetch(url)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=new OffscreenCanvas(w,h).getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';c.drawImage(m,0,0,w,h);m.close();return c.getImageData(0,0,w,h).data};
+onmessage=async({data:{id,px,col,depth,pic,DW,DH,W,H}})=>{
+ try{if(depth)[px,col]=await Promise.all([read(depth,DW,DH),read(pic,W,H)])}catch(e){return postMessage({id,bad:String(e)})}
  const N=W*H,V=new Float32Array(N);   // 1/distance: nearer is larger
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=(((y+.5)/H*DH|0)*DW+((x+.5)/W*DW|0))*4;V[y*W+x]=Math.max(1/FAR,(px[k]*256+px[k+1])/65535/.35)}
  const go=[[1,0],[-1,0],[0,1],[0,-1]],at=(x,y)=>y*W+(x+W)%W;
@@ -27,10 +29,10 @@ onmessage=({data:{id,px,col,DW,DH,W,H}})=>{
   for(let i=0;i<=W;i++){const p=y*W+i%W,k=(j+1)*w+i,b=L&&from[p]>=0,i0=b?F[from[p]]:F[p],r=1/i0,u=(i+.5)/W,a=(u-.5)*2*Math.PI;
    if(L){B[k]=i0;band[k]=b?1:0}else A[k]=i0;
    o[n++]=Math.sin(a)*cz*r;o[n++]=Math.cos(a)*cz*r;o[n++]=sz*r;o[n++]=u;o[n++]=v;o[n++]=b?1:0}}
- const M=w*h,E=new Uint32Array(W*(h-1)*6),Z=new Uint32Array(W*(h-1)*6);let e=0,z=0;const R=new Uint32Array(W*(h-1)*6);let r=0;
+ const M=w*h,to=new Int32Array(M).fill(-1);let used=M;const E=new Uint32Array(W*(h-1)*6),Z=new Uint32Array(W*(h-1)*6);let e=0,z=0;const R=new Uint32Array(W*(h-1)*6);let r=0;
  const cut=(G,a,b,c)=>Math.max(G[a],G[b],G[c])-Math.min(G[a],G[b],G[c])>GAP;
  for(let y=0;y<h-1;y++)for(let x=0;x<W;x++){const i=y*w+x;for(const[a,b,c]of[[i,i+1,i+w],[i+1,i+w+1,i+w]]){
   if(cut(A,a,b,c)){Z[z++]=a;Z[z++]=b;Z[z++]=c}else{E[e++]=a;E[e++]=b;E[e++]=c}
-  if((band[a]||band[b]||band[c])&&!cut(B,a,b,c)){R[r++]=a+M;R[r++]=b+M;R[r++]=c+M}}}
+  if((band[a]||band[b]||band[c])&&!cut(B,a,b,c)){for(const v of[a,b,c]){if(to[v]<0){o.copyWithin(used*6,(v+M)*6,(v+M)*6+6);to[v]=used++}R[r++]=to[v]}}}}
  const I=new Uint32Array(e+r+z);I.set(E.subarray(0,e));I.set(R.subarray(0,r),e);I.set(Z.subarray(0,z),e+r);
- postMessage({id,o,I,fill,solid:e+r,torn:z},[o.buffer,I.buffer,fill.buffer])};
+ const O=o.slice(0,used*6);postMessage({id,o:O,I,fill,solid:e+r,torn:z},[O.buffer,I.buffer,fill.buffer])};
